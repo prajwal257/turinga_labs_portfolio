@@ -1,6 +1,5 @@
 import ProjectPage from "../../../../components/ProjectPage/ProjectPage";
-
-const SITE_URL = "https://prajwal257.github.io/turinga_labs_portfolio";
+import { SITE_URL } from "../../../lib/site";
 
 const PROJECT_META = {
   "1": {
@@ -36,7 +35,7 @@ export async function generateMetadata({ params }) {
     image: "/assets/Output_2.png",
   };
 
-  const projectUrl = `${SITE_URL}/projects/${id}`;
+  const projectUrl = `${SITE_URL}/projects/${id}/`;
   const ogImage = `${SITE_URL}${project.image}`;
 
   return {
@@ -82,12 +81,12 @@ export default async function ProjectPageClient({ params }) {
     "@type": "SoftwareSourceCode",
     name: project.title,
     description: project.description,
-    url: `${SITE_URL}/projects/${id}`,
+    url: `${SITE_URL}/projects/${id}/`,
     author: {
       "@type": "Person",
       name: "Prajwal Dwivedi",
       jobTitle: "AI Engineer",
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
     },
   };
 
@@ -99,19 +98,19 @@ export default async function ProjectPageClient({ params }) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: SITE_URL,
+        item: `${SITE_URL}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Projects",
-        item: `${SITE_URL}/projects`,
+        item: `${SITE_URL}/projects/`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: project.title,
-        item: `${SITE_URL}/projects/${id}`,
+        item: `${SITE_URL}/projects/${id}/`,
       },
     ],
   };

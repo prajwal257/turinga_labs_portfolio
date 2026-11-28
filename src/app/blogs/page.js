@@ -1,6 +1,7 @@
 import React from "react";
 import BlogsClient from "./BlogsClient";
 import blogIndex from "../../data/blogs/index.json";
+import { SITE_URL, toIsoDate } from "../../lib/site";
 
 export const metadata = {
   title: "Engineering & AI Blog",
@@ -16,15 +17,15 @@ export const metadata = {
     "AI Systems Engineering",
   ],
   alternates: {
-    canonical: "https://prajwal257.github.io/turinga_labs_portfolio/blogs",
+    canonical: `${SITE_URL}/blogs/`,
   },
   openGraph: {
     title: "Engineering & AI Blog | Prajwal Dwivedi",
     description:
       "In-depth technical articles on distributed machine learning, generative architectures, agentic AI, systems design, and production engineering.",
-    url: "https://prajwal257.github.io/turinga_labs_portfolio/blogs",
+    url: `${SITE_URL}/blogs/`,
     type: "website",
-    siteName: "Prajwal Dwivedi Portfolio",
+    siteName: "Turinga Lab — Prajwal Dwivedi",
     images: [
       {
         url: "/assets/Output_2.png",
@@ -44,7 +45,7 @@ export const metadata = {
 };
 
 export default function BlogsPage() {
-  const siteUrl = "https://prajwal257.github.io/turinga_labs_portfolio";
+  const siteUrl = SITE_URL;
 
   // Schema.org CollectionPage / Blog structured data
   const blogListJsonLd = {
@@ -53,18 +54,18 @@ export default function BlogsPage() {
     name: "Engineering & AI Blog",
     description:
       "In-depth technical articles on distributed machine learning, generative architectures, agentic AI, systems design, and production engineering.",
-    url: `${siteUrl}/blogs`,
+    url: `${siteUrl}/blogs/`,
     publisher: {
       "@type": "Person",
       name: "Prajwal Dwivedi",
-      url: siteUrl,
+      url: `${siteUrl}/`,
     },
     blogPost: blogIndex.map((blog) => ({
       "@type": "BlogPosting",
       headline: blog.title,
       description: blog.subtitle || blog.excerpt,
-      url: `${siteUrl}/blogs/${blog.slug}`,
-      datePublished: blog.date,
+      url: `${siteUrl}/blogs/${blog.slug}/`,
+      datePublished: toIsoDate(blog.date),
       author: {
         "@type": "Person",
         name: blog.author?.name || "Prajwal Dwivedi",
@@ -81,13 +82,13 @@ export default function BlogsPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: siteUrl,
+        item: `${siteUrl}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Blogs",
-        item: `${siteUrl}/blogs`,
+        item: `${siteUrl}/blogs/`,
       },
     ],
   };

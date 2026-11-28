@@ -1,12 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { getAllBlogSlugs, getBlogBySlug } from "../../../lib/blogs";
+import { SITE_URL, toIsoDate } from "../../../lib/site";
 import Navbar from "../../../../components/Navbar/Navbar";
 import Footer from "../../../../components/Footer/Footer";
 import HeroContact from "../../../../components/HeroContact/HeroContact";
 import styles from "./BlogPost.module.scss";
-
-const SITE_URL = "https://prajwal257.github.io/turinga_labs_portfolio";
 
 export async function generateStaticParams() {
   return getAllBlogSlugs();
@@ -26,7 +25,9 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const postUrl = `${SITE_URL}/blogs/${slug}`;
+  const postUrl = `${SITE_URL}/blogs/${slug}/`;
+  const markdownUrl = `${SITE_URL}/blogs/${slug}.md`;
+  const isoDate = toIsoDate(blog.date);
   const ogImage = blog.coverImage
     ? (blog.coverImage.startsWith("http") ? blog.coverImage : `${SITE_URL}${blog.coverImage}`)
     : `${SITE_URL}/assets/Output_2.png`;
@@ -36,17 +37,20 @@ export async function generateMetadata({ params }) {
     title: blog.title,
     description: description,
     keywords: blog.tags || [],
-    authors: [{ name: blog.author?.name || "Prajwal Dwivedi", url: SITE_URL }],
+    authors: [{ name: blog.author?.name || "Prajwal Dwivedi", url: `${SITE_URL}/` }],
     alternates: {
       canonical: postUrl,
+      types: {
+        "text/markdown": markdownUrl,
+      },
     },
     openGraph: {
       type: "article",
       title: blog.title,
       description: description,
       url: postUrl,
-      siteName: "Prajwal Dwivedi Portfolio",
-      publishedTime: blog.date,
+      siteName: "Turinga Lab — Prajwal Dwivedi",
+      publishedTime: isoDate,
       authors: [blog.author?.name || "Prajwal Dwivedi"],
       tags: blog.tags || [],
       images: [
@@ -89,7 +93,8 @@ export default async function BlogPostPage({ params }) {
   }
 
   const sections = Array.isArray(blog.sections) ? blog.sections : [];
-  const postUrl = `${SITE_URL}/blogs/${slug}`;
+  const postUrl = `${SITE_URL}/blogs/${slug}/`;
+  const isoDate = toIsoDate(blog.date);
   const ogImage = blog.coverImage
     ? (blog.coverImage.startsWith("http") ? blog.coverImage : `${SITE_URL}${blog.coverImage}`)
     : `${SITE_URL}/assets/Output_2.png`;
@@ -107,24 +112,24 @@ export default async function BlogPostPage({ params }) {
     headline: blog.title,
     description: blog.subtitle || blog.excerpt,
     image: [ogImage],
-    datePublished: blog.date,
-    dateModified: blog.date,
+    datePublished: isoDate,
+    dateModified: isoDate,
     author: {
       "@type": "Person",
       name: blog.author?.name || "Prajwal Dwivedi",
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
     },
     publisher: {
       "@type": "Person",
       name: "Prajwal Dwivedi",
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": postUrl,
     },
     keywords: Array.isArray(blog.tags) ? blog.tags.join(", ") : "",
-    articleBody: articleBodyText.slice(0, 5000),
+    articleBody: articleBodyText,
   };
 
   // Schema.org BreadcrumbList
@@ -136,13 +141,13 @@ export default async function BlogPostPage({ params }) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: SITE_URL,
+        item: `${SITE_URL}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Blogs",
-        item: `${SITE_URL}/blogs`,
+        item: `${SITE_URL}/blogs/`,
       },
       {
         "@type": "ListItem",
@@ -205,7 +210,7 @@ export default async function BlogPostPage({ params }) {
                 </span>
               )}
               {blog.date && (
-                <time itemProp="datePublished" dateTime={blog.date}>
+                <time itemProp="datePublished" dateTime={isoDate}>
                   {blog.date}
                 </time>
               )}

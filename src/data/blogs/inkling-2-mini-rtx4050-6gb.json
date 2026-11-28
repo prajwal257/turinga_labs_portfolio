@@ -3,7 +3,7 @@
   "title": "Inkling-2-Mini on RTX 4050 6GB 16GB RAM",
   "subtitle": "Running Inkling 2 Mini at 34+ tok/s (and up to 100K Context) on a 6 GB RTX 4050 Laptop",
   "excerpt": "A complete lab notebook: 22 controlled benchmarks, the exact C++ presets, and a local server setup that turns a 6 GB RTX 4050 laptop into a daily-driver local coding engine.",
-  "date": "Nov 28, 2025",
+  "date": "Nov 28, 2026",
   "duration": "18 min read",
   "tags": [
     "Local LLMs",

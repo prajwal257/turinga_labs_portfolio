@@ -1,0 +1,18 @@
+# Turinga Lab — Prajwal Dwivedi
+
+> Technical portfolio, benchmarks, and engineering guides by Prajwal Dwivedi (AI Engineer & Systems Architect) covering local LLM inference, MoE optimization, Agentic AI, and distributed ML systems.
+
+## Key Pages
+
+- [Home](https://turingalab.in/): Overview, experience, and featured work
+- [Engineering & AI Blog](https://turingalab.in/blogs/): All technical guides and lab notebooks
+- [Projects](https://turingalab.in/projects/): Open-source AI tools and distributed pipelines
+- [About](https://turingalab.in/about/): Background and engineering expertise
+- [Full Blog Corpus (Markdown)](https://turingalab.in/llms-full.txt): All published guides concatenated in plain Markdown
+
+## Technical Guides & Articles
+
+- [Inkling-2-Mini on RTX 4050 6GB 16GB RAM](https://turingalab.in/blogs/inkling-2-mini-rtx4050-6gb.md) ([HTML](https://turingalab.in/blogs/inkling-2-mini-rtx4050-6gb/)): Running Inkling 2 Mini at 34+ tok/s (and up to 100K Context) on a 6 GB RTX 4050 Laptop
+- [Scaling Deep Learning Workloads with Distributed Training](https://turingalab.in/blogs/scaling-deep-learning-workloads.md) ([HTML](https://turingalab.in/blogs/scaling-deep-learning-workloads/)): Strategies for maximizing GPU utilization and managing gradient synchronization across multi-node clusters.
+- [Interview Intelligence: Building an AI Audio Analyst Pipeline](https://turingalab.in/blogs/interview-intelligence-ai-audio-analyst.md) ([HTML](https://turingalab.in/blogs/interview-intelligence-ai-audio-analyst/)): How we combined Whisper, Groq LLaMA 3.1, and FastAPI for real-time candidate speech analysis.
+- [Generative Image Translation: Harnessing Open Source Diffusion](https://turingalab.in/blogs/generative-image-translation-open-source.md) ([HTML](https://turingalab.in/blogs/generative-image-translation-open-source/)): Engineering an image-to-image pipeline for stylized Ghibli-esque artistic rendering.

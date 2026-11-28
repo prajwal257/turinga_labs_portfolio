@@ -1,8 +1,8 @@
+import { SITE_URL } from "../lib/site";
+
 export const dynamic = "force-static";
 
 export default function robots() {
-  const siteUrl = "https://prajwal257.github.io/turinga_labs_portfolio";
-
   return {
     rules: [
       {
@@ -11,14 +11,22 @@ export default function robots() {
         disallow: ["/login", "/api/"],
       },
       {
-        userAgent: "Googlebot",
-        allow: "/",
-      },
-      {
-        userAgent: "Bingbot",
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "GPTBot",
+          "ClaudeBot",
+          "Claude-Web",
+          "PerplexityBot",
+          "Google-Extended",
+          "Applebot-Extended",
+        ],
         allow: "/",
       },
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

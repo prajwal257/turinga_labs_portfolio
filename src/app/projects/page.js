@@ -1,17 +1,18 @@
 import ProjectsClient from "./ProjectsClient";
+import { SITE_URL } from "../../lib/site";
 
 export const metadata = {
   title: "Projects",
   description:
     "Explore AI engineering projects, distributed pipelines, speech-to-text analytics, and open-source diffusion models built by Prajwal Dwivedi.",
   alternates: {
-    canonical: "https://prajwal257.github.io/turinga_labs_portfolio/projects",
+    canonical: `${SITE_URL}/projects/`,
   },
   openGraph: {
     title: "Projects | Prajwal Dwivedi",
     description:
       "Explore AI engineering projects, distributed pipelines, and open-source models built by Prajwal Dwivedi.",
-    url: "https://prajwal257.github.io/turinga_labs_portfolio/projects",
+    url: `${SITE_URL}/projects/`,
   },
 };
 

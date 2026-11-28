@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import { SITE_URL } from "../lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://prajwal257.github.io/turinga_labs_portfolio"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Prajwal Dwivedi | AI Engineer & Systems Architect",
     template: "%s | Prajwal Dwivedi",
@@ -33,7 +34,7 @@ export const metadata = {
     "IBM",
     "Samsung",
   ],
-  authors: [{ name: "Prajwal Dwivedi", url: "https://prajwal257.github.io/turinga_labs_portfolio" }],
+  authors: [{ name: "Prajwal Dwivedi", url: SITE_URL }],
   creator: "Prajwal Dwivedi",
   publisher: "Prajwal Dwivedi",
   icons: {
@@ -42,8 +43,8 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://prajwal257.github.io/turinga_labs_portfolio",
-    siteName: "Prajwal Dwivedi Portfolio",
+    url: `${SITE_URL}/`,
+    siteName: "Turinga Lab — Prajwal Dwivedi",
     title: "Prajwal Dwivedi | AI Engineer & Systems Architect",
     description:
       "Portfolio and technical articles of Prajwal Dwivedi — AI Engineer at L&T. Specializing in Agentic AI, Distributed Systems, and High-Performance ML Pipelines.",
@@ -87,7 +88,7 @@ export default function RootLayout({ children }) {
       name: "Larsen & Toubro",
     },
     alumniOf: "IBM India",
-    url: "https://prajwal257.github.io/turinga_labs_portfolio",
+    url: `${SITE_URL}/`,
     sameAs: [
       "https://github.com/prajwal257",
       "https://linkedin.com",
