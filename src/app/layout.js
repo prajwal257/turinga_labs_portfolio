@@ -40,6 +40,11 @@ export const metadata = {
   icons: {
     icon: "/favicon.ico",
   },
+  verification: {
+    other: {
+      "msvalidate.01": "476AFECD1343C8E24F8A5A57901DD0D9",
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
