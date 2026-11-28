@@ -1,35 +1,28 @@
-import React from 'react'
-import styles from "./HeroBlogs.module.scss"
-import HeroBlog from '../HeroBlog/HeroBlog'
-import blogs from '../../src/data/blogs'
+import React from 'react';
+import styles from "./HeroBlogs.module.scss";
+import HeroBlog from '../HeroBlog/HeroBlog';
+import blogIndex from '../../src/data/blogs/index.json';
+import Link from 'next/link';
 
 function Blogs() {
-  const Blogs = [
-    {
-      "title": "Blog Title",
-      "description": "This is some random discription about this blog.",
-      "link": "This will be used as the link address.",
-      "date": "May 2025",
-      "readTime": "2 min"
-    },
-    {
-      "title": "Blog Title",
-      "description": "This is some random discription about this blog.",
-      "link": "This will be used as the link address.",
-      "date": "May 2025",
-      "readTime": "2 min"
-    }
-  ]
   return (
     <div className={styles.HeroBlogs}>
-      <h3>Blogs</h3>
+      <div className={styles.SectionHeader}>
+        <div>
+          <h3>Featured Insights</h3>
+          <p>Technical deep dives into machine learning, systems architecture, and generative AI.</p>
+        </div>
+        <Link href="/blogs" className={styles.ViewAllLink}>
+          View all posts <span>→</span>
+        </Link>
+      </div>
       <div className={styles.BlogsContent}>
-        {blogs.map((blog, index) => (
-            <HeroBlog key={index} {...blog} index={index} />
+        {blogIndex.map((blog, index) => (
+          <HeroBlog key={blog.slug || index} {...blog} index={index} />
         ))}
       </div>
     </div>
-  )
+  );
 }
 
-export default Blogs
+export default Blogs;

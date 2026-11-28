@@ -1,0 +1,81 @@
+{
+  "slug": "interview-intelligence-ai-audio-analyst",
+  "title": "Interview Intelligence: Building an AI Audio Analyst Pipeline",
+  "subtitle": "How we combined Whisper, Groq LLaMA 3.1, and FastAPI for real-time candidate speech analysis.",
+  "excerpt": "Architecting an end-to-end audio processing pipeline that scores technical depth, hesitation signals, and conversational clarity in seconds.",
+  "date": "Oct 15, 2025",
+  "duration": "5 min read",
+  "tags": ["FastAPI", "Groq", "Speech-to-Text", "LLMs"],
+  "coverImage": "/assets/Output_2.png",
+  "author": {
+    "name": "Prajwal Dwivedi",
+    "role": "Machine Learning Engineer"
+  },
+  "sections": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The Challenge: Automated Speech & Behavioral Intelligence"
+    },
+    {
+      "type": "paragraph",
+      "text": "Evaluating technical interviews at scale is prone to cognitive fatigue and subjective bias. Candidates often articulate solutions while demonstrating hesitation markers, fillers, or topic drift that traditional resume screeners cannot capture."
+    },
+    {
+      "type": "paragraph",
+      "text": "We engineered an intelligent pipeline that ingests raw audio recordings, performs GPU-accelerated transcription, and analyzes multi-dimensional candidate performance through high-throughput LLM reasoning."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "System Architecture Overview"
+    },
+    {
+      "type": "paragraph",
+      "text": "The architecture operates across two decoupled phases coordinated by an asynchronous FastAPI gateway:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Audio Ingestion & Chunking: Audio files (.mp3, .wav) are validated, resampled to 16kHz mono, and queued for transcription.",
+        "Local Whisper Acceleration: OpenAI Whisper runs locally on GPU to generate verbatim transcripts alongside millisecond-precision timestamps and silence markers.",
+        "Structured Reasoning via Groq: The timestamped transcript is dispatched to LLaMA 3.1 8B running on Groq LPU hardware, completing deep linguistic analysis in sub-second inference speeds.",
+        "Deterministic JSON Formatting: Groq returns structured JSON containing dimensional scores (technical depth, clarity, confidence), pause frequency, and key topical milestones."
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Latency Advantage",
+      "text": "By offloading the transcription to a local GPU and routing the reasoning prompt to Groq LPUs, the entire pipeline processes a 45-minute technical recording in less than 20 seconds."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "FastAPI Route Handler Implementation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Below is an extract of the async FastAPI endpoint demonstrating how audio streams are processed and forwarded to the evaluation model:"
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "from fastapi import FastAPI, UploadFile, File, HTTPException\nimport whisper\nimport httpx\nimport os\n\napp = FastAPI(title=\"Interview Intelligence API\")\nwhisper_model = whisper.load_model(\"base.en\", device=\"cuda\")\n\n@app.post(\"/api/v1/analyze-interview\")\nasync def analyze_interview(file: UploadFile = File(...)):\n    if not file.filename.endswith(('.mp3', '.wav')):\n        raise HTTPException(status_code=400, detail=\"Invalid audio format\")\n        \n    temp_path = f\"/tmp/{file.filename}\"\n    with open(temp_path, \"wb\") as buffer:\n        buffer.write(await file.read())\n        \n    # Local GPU Speech-to-Text\n    result = whisper_model.transcribe(temp_path, word_timestamps=True)\n    transcript_text = result[\"text\"]\n    \n    # Forward to Groq for structured evaluation\n    async with httpx.AsyncClient() as client:\n        groq_response = await client.post(\n            \"https://api.groq.com/openai/v1/chat/completions\",\n            headers={\"Authorization\": f\"Bearer {os.environ['GROQ_API_KEY']}\"},\n            json={\n                \"model\": \"llama-3.1-8b-instant\",\n                \"response_format\": {\"type\": \"json_object\"},\n                \"messages\": [\n                    {\"role\": \"system\", \"content\": \"Extract candidate scores, sentiment, and timeline milestones.\"},\n                    {\"role\": \"user\", \"content\": transcript_text}\n                ]\n            }\n        )\n    return groq_response.json()"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Visualizing Insights on Next.js Frontend"
+    },
+    {
+      "type": "paragraph",
+      "text": "On the client side, Next.js ingests the JSON payload to generate interactive radar charts for competencies, timeline scrubbing with playback synchronization, and confidence breakdown graphs."
+    },
+    {
+      "type": "paragraph",
+      "text": "This setup empowers hiring teams to review comprehensive candidate assessments with full auditability back to exact audio timestamps."
+    }
+  ]
+}

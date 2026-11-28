@@ -1,17 +1,23 @@
 .HeroProjects{
     position: relative;
-    padding: 20px 20px 30vh 20px;
+    padding: 20px 20px 18vh 20px;
     display: grid;
     grid-template-columns: 20% 60% 20%;
     h3{
         grid-column: 1/ span 1;
         font-size: 1.75rem;
     }
-    .ProjectsList{
+    .ProjectsContent{
         grid-column: 2 / span 1;
         display: grid;
-        gap: 20px;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 24px;
+        align-items: start;
+    }
+    .ProjectsList{
+        display: grid;
+        gap: 24px;
+        grid-template-columns: repeat(2, 1fr);
         // .experienceContainer:nth-child(1){
         //     grid-column: 1 / span 2;
         // }
@@ -25,11 +31,14 @@
             grid-column: 1/ span 4;
             font-size: 2.5rem;
         }
-        .ProjectsList{
+        .ProjectsContent{
             grid-column: 1 / span 4;
+            grid-template-columns: 1fr;
+        }
+        .ProjectsList{
             display: grid;
-            gap: 20px;
-            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            grid-template-columns: repeat(2, 1fr);
         }
     }
 }
@@ -37,16 +46,19 @@
 
 @media(max-width: 650px){
     .HeroProjects{
-        padding: 10px 20px 30vh 20px;
+        padding: 10px 20px 18vh 20px;
         h3{
             margin-bottom: 2rem;
             grid-column: 1/ span 4;
             font-size: 1.5rem;
         }
-        .ProjectsList{
+        .ProjectsContent{
             grid-column: 1 / span 4;
+            grid-template-columns: 1fr;
+        }
+        .ProjectsList{
             display: grid;
-            gap: 20px;
+            gap: 24px;
             grid-template-columns: 1fr;
         }
     }

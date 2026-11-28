@@ -1,21 +1,20 @@
-"use client"
+import ProjectsClient from "./ProjectsClient";
 
-import {ReactLenis} from "@studio-freight/react-lenis"
-import Navbar from "../../../components/Navbar/Navbar";
-import Background from "../../../components/Background/Background";
-import Blogs from "../../../components/HeroBlogs/HeroBlogs";
-import Footer from "../../../components/Footer/Footer";
-import HeroContact from "../../../components/HeroContact/HeroContact";
-import PreLoader3 from "../../../components/PreLoader3/PreLoader3";
+export const metadata = {
+  title: "Projects",
+  description:
+    "Explore AI engineering projects, distributed pipelines, speech-to-text analytics, and open-source diffusion models built by Prajwal Dwivedi.",
+  alternates: {
+    canonical: "https://prajwal257.github.io/turinga_labs_portfolio/projects",
+  },
+  openGraph: {
+    title: "Projects | Prajwal Dwivedi",
+    description:
+      "Explore AI engineering projects, distributed pipelines, and open-source models built by Prajwal Dwivedi.",
+    url: "https://prajwal257.github.io/turinga_labs_portfolio/projects",
+  },
+};
 
-export default function Home() {
-  return (
-    <ReactLenis root>
-      <div className="font-[family-name:var(--font-geist-sans)] RootElement">
-        <Navbar></Navbar>
-        <HeroContact></HeroContact>
-        <Footer></Footer>
-      </div>
-    </ReactLenis>
-  );
+export default function ProjectsPage() {
+  return <ProjectsClient />;
 }

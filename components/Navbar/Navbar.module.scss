@@ -1,46 +1,103 @@
 .navbar{
     position: fixed;
+    top: 0px;
     right: 0px;
     padding: 20px 20px 0px 20px;
-    height: 5vh;
     box-sizing: border-box;
-    // background-color: #161616;
     display: flex;
     align-items: center;
     justify-content: right;
-    z-index: 5;
+    z-index: 50;
+    gap: 16px;
+
     .NavbarElement{
-        // height: 1.75rem;
         font-size: 1rem;
         font-weight: 400;
         margin-left: 10px;
+        color: var(--foreground);
+        text-decoration: none;
+        transition: color 0.2s ease;
     }
     .NavbarElement:hover{
         text-decoration: underline;
         text-decoration-thickness: 2px;
     }
-    .CTA{
-        // background-color: var(--foreground);
-        // color: var(--background);
-        // padding: 5px 10px 5px 10px;
-        border-radius: 5px;
-        font-weight: 700;
+
+    .rightControls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .ResumeButton {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        background-color: var(--foreground);
+        color: var(--background);
+        border: 1px solid var(--foreground);
+        border-radius: 20px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        .DownloadIcon {
+            transition: transform 0.2s ease;
+        }
+
+        &:hover {
+            background-color: transparent;
+            color: var(--foreground);
+
+            .DownloadIcon {
+                transform: translateY(2px);
+            }
+        }
+    }
+
+    .ThemeToggle {
+        background-color: var(--offbackground);
+        border: 1px solid var(--border-color);
+        color: var(--foreground);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        padding: 0;
+        flex-shrink: 0;
+
+        .ThemeIcon {
+            transition: transform 0.25s ease;
+        }
+
+        &:hover {
+            border-color: #D35400;
+            color: #D35400;
+            transform: rotate(20deg) scale(1.05);
+        }
     }
 }
 
 @media (max-width: 900px){
     .navbar{
         position: absolute;
+        top: 0px;
         left: 0px;
-        // padding: 10px 10px 0px 10px;
-        height: 20vh;
-        // box-sizing: border-box;
-        // background-color: #161616;
+        height: auto;
+        padding: 16px 20px 0px 20px;
         display: flex;
         align-items: flex-start;
-        // justify-content: center;
         flex-direction: column;
         text-align: left;
+        gap: 12px;
+
         .NavbarElement{
             display: block;
             font-size: 1.25rem;
@@ -48,18 +105,33 @@
             font-weight: 500;
             margin: 0px 0px 0.75rem 0px;
         }
-        // .NavbarElement:nth-child(1){
-        //     margin-bottom: 15px;
-        //     font-size: 2.5rem;
-        // }
+
+        .rightControls {
+            margin-top: 4px;
+        }
     }
 }
 
-@media (max-width: 650px){
-    .navbar{
-        height: 25vh;
-        .NavbarElement{
-            font-size: 1.125rem;
-        }
+@media (min-width: 1600px) {
+    .navbar {
+        right: calc((100vw - 1480px) / 2);
+    }
+}
+
+@media (min-width: 2000px) {
+    .navbar {
+        right: calc((100vw - 1680px) / 2);
+    }
+}
+
+@media (min-width: 3000px) {
+    .navbar {
+        right: calc((100vw - 1920px) / 2);
+    }
+}
+
+@media (min-width: 3840px) {
+    .navbar {
+        right: calc((100vw - 2200px) / 2);
     }
 }

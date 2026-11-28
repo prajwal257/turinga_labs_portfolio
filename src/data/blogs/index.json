@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "inkling-2-mini-rtx4050-6gb",
+    "title": "Inkling-2-Mini on RTX 4050 6GB 16GB RAM",
+    "subtitle": "Running Inkling 2 Mini at 34+ tok/s (and up to 100K Context) on a 6 GB RTX 4050 Laptop",
+    "excerpt": "A complete lab notebook: 22 controlled benchmarks, the exact C++ presets, and a local server setup that turns a 6 GB RTX 4050 laptop into a daily-driver local coding engine.",
+    "date": "Nov 28, 2025",
+    "duration": "18 min read",
+    "tags": [
+      "Local LLMs",
+      "MoE",
+      "RTX 4050",
+      "llama.cpp",
+      "PolyStrata",
+      "Coding Agents"
+    ],
+    "coverImage": "/assets/inkling-2-mini-rtx4050-6gb.png",
+    "featured": true
+  },
+  {
+    "slug": "scaling-deep-learning-workloads",
+    "title": "Scaling Deep Learning Workloads with Distributed Training",
+    "subtitle": "Strategies for maximizing GPU utilization and managing gradient synchronization across multi-node clusters.",
+    "excerpt": "A deep dive into pipeline parallelism, tensor parallelism, and effective batch scaling techniques for production-grade deep learning systems.",
+    "date": "Nov 20, 2025",
+    "duration": "6 min read",
+    "tags": [
+      "Distributed Systems",
+      "PyTorch",
+      "MLOps",
+      "Deep Learning"
+    ],
+    "coverImage": "/assets/project-1-architecture.png",
+    "featured": true
+  },
+  {
+    "slug": "interview-intelligence-ai-audio-analyst",
+    "title": "Interview Intelligence: Building an AI Audio Analyst Pipeline",
+    "subtitle": "How we combined Whisper, Groq LLaMA 3.1, and FastAPI for real-time candidate speech analysis.",
+    "excerpt": "Architecting an end-to-end audio processing pipeline that scores technical depth, hesitation signals, and conversational clarity in seconds.",
+    "date": "Oct 15, 2025",
+    "duration": "5 min read",
+    "tags": [
+      "FastAPI",
+      "Groq",
+      "Speech-to-Text",
+      "LLMs"
+    ],
+    "coverImage": "/assets/Output_2.png",
+    "featured": true
+  },
+  {
+    "slug": "generative-image-translation-open-source",
+    "title": "Generative Image Translation: Harnessing Open Source Diffusion",
+    "subtitle": "Engineering an image-to-image pipeline for stylized Ghibli-esque artistic rendering.",
+    "excerpt": "Exploring conditional diffusion architectures, latent space manipulation, and serving open-source image models with low inference latency.",
+    "date": "Aug 28, 2025",
+    "duration": "4 min read",
+    "tags": [
+      "Computer Vision",
+      "Diffusion",
+      "Python",
+      "Generative AI"
+    ],
+    "coverImage": "/assets/Output_1.png",
+    "featured": true
+  }
+]

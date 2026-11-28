@@ -1,0 +1,194 @@
+.BlogsPageContainer {
+    min-height: 100vh;
+    background-color: var(--background);
+    padding: 120px 24px 60px 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    .HeroHeader {
+        margin-bottom: 3rem;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 2.5rem;
+
+        .PageBadge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #D35400; // Dark orange accent
+            background: rgba(211, 84, 0, 0.12);
+            border: 1px solid rgba(211, 84, 0, 0.25);
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.25rem;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin: 0 0 1rem 0;
+            color: var(--foreground);
+        }
+
+        p {
+            font-size: 1.25rem;
+            line-height: 1.5;
+            color: var(--offforeground);
+            opacity: 0.9;
+            max-width: 720px;
+            margin: 0;
+        }
+    }
+
+    .FilterBar {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        margin-bottom: 2.5rem;
+
+        .SearchWrapper {
+            position: relative;
+            max-width: 480px;
+
+            input {
+                width: 100%;
+                background-color: var(--card-bg);
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                padding: 12px 16px;
+                font-size: 0.95rem;
+                color: var(--foreground);
+                outline: none;
+                transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+                &:focus {
+                    border-color: #3b82f6; // Blue focus ring
+                    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+                }
+
+                &::placeholder {
+                    color: var(--muted-text);
+                    opacity: 0.8;
+                }
+            }
+        }
+
+        .TagsContainer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            .TagButton {
+                border: 1px solid var(--border-color);
+                background: var(--offbackground);
+                color: var(--offforeground);
+                padding: 6px 14px;
+                border-radius: 20px;
+                font-size: 0.82rem;
+                font-weight: 500;
+                cursor: pointer;
+                transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+                &:hover {
+                    background-color: var(--card-hover-bg);
+                    border-color: rgba(128, 128, 128, 0.35);
+                    color: var(--foreground);
+                }
+
+                &.ActiveTag {
+                    background: #1e40af; // Deep solid blue
+                    color: #ffffff;
+                    border-color: #2563eb;
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+
+    .ResultsCount {
+        font-size: 0.9rem;
+        color: var(--muted-text);
+        margin-bottom: 1.5rem;
+    }
+
+    .BlogGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-bottom: 4rem;
+    }
+
+    .NoResults {
+        padding: 60px 20px;
+        text-align: center;
+        background: var(--offbackground);
+        border-radius: 12px;
+        border: 1px dashed var(--border-color);
+
+        h4 {
+            font-size: 1.35rem;
+            margin: 0 0 8px 0;
+            color: var(--foreground);
+        }
+
+        p {
+            color: var(--offforeground);
+            opacity: 0.85;
+            margin: 0 0 16px 0;
+        }
+
+        button {
+            background: #D35400; // Dark orange CTA
+            color: #ffffff;
+            font-weight: 600;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+
+            &:hover {
+                opacity: 0.9;
+            }
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    .BlogsPageContainer {
+        padding: 100px 20px 40px 20px;
+
+        .HeroHeader h1 {
+            font-size: 2.75rem;
+        }
+
+        .BlogGrid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .BlogsPageContainer {
+        padding: 90px 16px 30px 16px;
+
+        .HeroHeader {
+            margin-bottom: 2rem;
+
+            h1 {
+                font-size: 2.15rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+        }
+
+        .BlogGrid {
+            grid-template-columns: 1fr;
+        }
+    }
+}

@@ -1,24 +1,82 @@
-.HeroBlogs{
-    // height: 100vh;
+.HeroBlogs {
     background-color: var(--background);
-    padding: 20vh 10px 20vh 10px;
-    // padding: 10px;
-    h3{
-        font-size: 36px;
-        font-weight: 600;
-        // margin-bottom: 10vh;
+    padding: 10vh 20px 10vh 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    .SectionHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+
+        h3 {
+            font-size: 2.25rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+            color: var(--foreground);
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: var(--offforeground);
+            opacity: 0.75;
+            margin: 0;
+        }
+
+        .ViewAllLink {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #3b82f6;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+
+            span {
+                transition: transform 0.2s ease;
+            }
+
+            &:hover {
+                text-decoration: underline;
+            color: #D35400;
+
+                span {
+                    transform: translateX(4px);
+                }
+            }
+        }
     }
-    .BlogsContent{
+
+    .BlogsContent {
         display: grid;
-        grid: 1fr / 1fr 1fr 1fr;
-        gap: 10px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
     }
 }
 
-@media (max-width: 900px){
-    .HeroBlogs{
-        .BlogsContent{
-            grid: 1fr / 1fr 1fr;
+@media (max-width: 1024px) {
+    .HeroBlogs {
+        .BlogsContent {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .HeroBlogs {
+        padding: 6vh 16px;
+
+        .BlogsContent {
+            grid-template-columns: 1fr;
+        }
+
+        .SectionHeader {
+            flex-direction: column;
+            align-items: flex-start;
         }
     }
 }

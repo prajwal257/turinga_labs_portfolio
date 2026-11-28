@@ -4,49 +4,138 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-  --offbackground: #f5f5f5;
-  --offforeground: #161616;
+  --foreground: #111827;
+  --offbackground: #f3f4f6;
+  --offforeground: #4b5563;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --card-bg: #ffffff;
+  --card-hover-bg: #f9fafb;
+  --muted-text: #6b7280;
+  --tag-bg: rgba(37, 99, 235, 0.1);
+  --tag-color: #2563eb;
+  --tag-border: rgba(37, 99, 235, 0.25);
+  --code-bg: #0d1117;
+  --code-fg: #e6edf3;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --background: #0a0a0a;
     --foreground: #ededed;
     --offbackground: #161616;
-    --offforeground: #f5f5f5;
+    --offforeground: #a3a3a3;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --card-bg: #141414;
+    --card-hover-bg: #1f1f1f;
+    --muted-text: #888888;
+    --tag-bg: rgba(30, 58, 138, 0.18);
+    --tag-color: #60a5fa;
+    --tag-border: rgba(96, 165, 250, 0.25);
+    --code-bg: #0d1117;
+    --code-fg: #e6edf3;
   }
 }
 
-body {
+[data-theme="dark"], html.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --offbackground: #161616;
+  --offforeground: #a3a3a3;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --card-bg: #141414;
+  --card-hover-bg: #1f1f1f;
+  --muted-text: #888888;
+  --tag-bg: rgba(30, 58, 138, 0.18);
+  --tag-color: #60a5fa;
+  --tag-border: rgba(96, 165, 250, 0.25);
+  --code-bg: #0d1117;
+  --code-fg: #e6edf3;
+}
+
+[data-theme="light"], html.light {
+  --background: #ffffff;
+  --foreground: #111827;
+  --offbackground: #f3f4f6;
+  --offforeground: #4b5563;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --card-bg: #ffffff;
+  --card-hover-bg: #f9fafb;
+  --muted-text: #6b7280;
+  --tag-bg: rgba(37, 99, 235, 0.1);
+  --tag-color: #2563eb;
+  --tag-border: rgba(37, 99, 235, 0.25);
+  --code-bg: #0d1117;
+  --code-fg: #e6edf3;
+}
+
+html, body {
+  overflow-x: clip;
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* body::-webkit-scrollbar{
-  width: 5px;
-} */
-/* 
-.lenis::-webkit-scrollbar-button{
-  background-color: var(--foreground);
-} */
+/* ==========================================================================
+   Widescreen / Ultrawide (21:9 & 32:9) & 4K Display Centering
+   ========================================================================== */
+
+.RootElement {
+  width: 100%;
+  position: relative;
+}
+
+/* On screens wider than 1600px, gently center content so it doesn't push to the extreme corners */
+@media (min-width: 1600px) {
+  .RootElement {
+    max-width: 1480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Ultrawide 1440p (3440x1440) & 2K screens */
+@media (min-width: 2000px) {
+  .RootElement {
+    max-width: 1680px;
+  }
+  :root {
+    font-size: 17px;
+  }
+}
+
+/* Super Ultrawide (32:9 - 5120x1440) */
+@media (min-width: 3000px) {
+  .RootElement {
+    max-width: 1920px;
+  }
+  :root {
+    font-size: 18.5px;
+  }
+}
+
+/* 4K UHD screens (3840x2160 and larger) */
+@media (min-width: 3840px) {
+  .RootElement {
+    max-width: 2200px;
+  }
+  :root {
+    font-size: 20px;
+  }
+}
 
 @keyframes clipRevealUp {
   from {
     clip-path: inset(100% 0 0 0); /* fully clipped from bottom */
     transform: translateY(20px);  /* slide upward */
-    /* opacity: 0; */
   }
   to {
     clip-path: inset(0 0 0 0);    /* fully visible */
     transform: translateY(0);
-    /* opacity: 1; */
   }
 }
 
 .clip-reveal-up {
   animation: clipRevealUp both;
   animation-timeline: view();
-  /* animation-range: entry 100% entry 25%; */
 }

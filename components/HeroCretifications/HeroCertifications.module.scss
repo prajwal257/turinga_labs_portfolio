@@ -6,19 +6,19 @@
     h3{
         grid-column: 1/ span 1;
         font-size: 1.75rem;
+        color: var(--foreground);
     }
     .CertificatesContainer{
         grid-column: 2 / span 1;
         display: grid;
         gap: 30px;
         grid-template-columns: 1fr 1fr 1fr 1fr;
-        // .experienceContainer:nth-child(1){
-        //     grid-column: 1 / span 2;
-        // }
         .Certificate{
             position: relative;
-            padding: 10px;
-            border-radius: 5px;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
             display: grid;
             grid-template-rows: 1fr 1fr 1fr;
             gap: 10px;
@@ -27,11 +27,11 @@
             animation-range: normal 50%;
             transform: translateY(150px);
             animation-fill-mode: forwards;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
             img{
                 padding: 10px 0px 0px 10px;
                 position: absolute;
                 height: 3rem;
-                // width: 10vw;
             }
             h3{
                 margin-top: 5px;
@@ -39,16 +39,17 @@
                 font-size: 1.125rem;
                 line-height: 1.25rem;
                 font-weight: 600;
+                color: var(--foreground);
             }
             h4{
                 grid-row: 3 / span 1;
-                // text-align: right;
                 font-size: 1rem;
                 color: var(--offforeground);
             }
         }
         .Certificate:hover{
-            background-color: var(--offbackground);
+            background-color: var(--card-hover-bg);
+            border-color: rgba(128, 128, 128, 0.35);
         }
         @keyframes textReveal {
             from {
@@ -62,7 +63,6 @@
         }
     }
 }
-
 
 @media(max-width: 1025px){
   .HeroCertifications{
@@ -91,9 +91,7 @@
   }
 }
 
-
-
-@media(max-width: 1025px){
+@media(max-width: 650px){
   .HeroCertifications{
     padding: 0px 20px 20vh 20px;
     h3{
@@ -103,7 +101,8 @@
     }
     .CertificatesContainer{
         grid-column: 1 / span 3;
-            .Certificate{
+        grid-template-columns: 1fr;
+        .Certificate{
             img{
                 width: auto;
             }

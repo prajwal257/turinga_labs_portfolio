@@ -1,0 +1,90 @@
+{
+  "slug": "scaling-deep-learning-workloads",
+  "title": "Scaling Deep Learning Workloads with Distributed Training",
+  "subtitle": "Strategies for maximizing GPU utilization and managing gradient synchronization across multi-node clusters.",
+  "excerpt": "A deep dive into pipeline parallelism, tensor parallelism, and effective batch scaling techniques for production-grade deep learning systems.",
+  "date": "Nov 20, 2025",
+  "duration": "6 min read",
+  "tags": ["Distributed Systems", "PyTorch", "MLOps", "Deep Learning"],
+  "coverImage": "/assets/project-1-architecture.png",
+  "author": {
+    "name": "Prajwal Dwivedi",
+    "role": "Machine Learning Engineer"
+  },
+  "sections": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The Challenge of Modern Model Scale"
+    },
+    {
+      "type": "paragraph",
+      "text": "As neural network architectures cross tens and hundreds of billions of parameters, training them on a single hardware accelerator is no longer viable. High-bandwidth memory (HBM) limits on modern GPUs constrain model weights, activations, optimizer states, and gradient buffers."
+    },
+    {
+      "type": "paragraph",
+      "text": "Engineering high-throughput distributed training requires decomposing computational graphs across multi-GPU nodes while mitigating communication latency over interconnects like NVLink and InfiniBand."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Paradigms of Distributed Parallelism"
+    },
+    {
+      "type": "paragraph",
+      "text": "Modern distributed training systems combine several orthogonal parallelism techniques to achieve near-linear throughput scaling:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Data Parallelism (DDP): Every GPU holds a replica of the full model. Each worker evaluates a mini-batch slice, and an All-Reduce collective synchronizes gradients across all ranks.",
+        "Tensor Parallelism (TP): Intra-layer matrix multiplications (e.g., in Multi-Head Attention and Feed-Forward networks) are partitioned across GPUs within a single node connected by NVLink.",
+        "Pipeline Parallelism (PP): Layers are sequentially assigned across GPUs. Micro-batch scheduling (such as 1F1B) ensures minimal GPU idle bubbles during forward and backward passes.",
+        "Context Parallelism (CP): Splits the sequence dimension across devices, enabling context lengths beyond 128k tokens without running out of attention memory."
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Architectural Principle",
+      "text": "Always keep high-frequency communications (like Tensor Parallelism All-Reduce) constrained within the same server node via NVLink (900 GB/s), while utilizing Pipeline and Data Parallelism across network nodes."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Implementing Zero Redundancy Optimizer (ZeRO)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Standard AdamW optimizer requires 16 bytes of memory per parameter (FP16 weights, FP16 gradients, FP32 master weights, momentum, and variance). The Zero Redundancy Optimizer (ZeRO) partitions these memory components across ranks without increasing total communication volume."
+    },
+    {
+      "type": "code",
+      "language": "python",
+      "code": "import torch\nimport deepspeed\n\n# Configure ZeRO-3 partitioning with CPU offloading for large models\ndeepspeed_config = {\n    \"train_batch_size\": 128,\n    \"train_micro_batch_size_per_gpu\": 4,\n    \"gradient_accumulation_steps\": 4,\n    \"fp16\": {\"enabled\": True},\n    \"zero_optimization\": {\n        \"stage\": 3,\n        \"offload_optimizer\": {\"device\": \"cpu\"},\n        \"offload_param\": {\"device\": \"none\"},\n        \"overlap_comm\": True,\n        \"contiguous_gradients\": True,\n        \"sub_group_size\": 1e9\n    },\n    \"wall_clock_breakdown\": False\n}\n\nmodel_engine, optimizer, _, _ = deepspeed.initialize(\n    model=model,\n    model_parameters=model.parameters(),\n    config=deepspeed_config\n)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Gradient Synchronization & Batch Sizing"
+    },
+    {
+      "type": "paragraph",
+      "text": "When expanding across hundreds of workers, scaling batch size linearly with the number of devices can cause optimization instability if the learning rate is kept constant. Adopting a linear or square-root learning rate warmup schedule ensures stable early convergence."
+    },
+    {
+      "type": "paragraph",
+      "text": "Furthermore, overlapping backward computation with gradient All-Reduce communication is essential for concealing network latency. PyTorch's native DistributedDataParallel automatically buckets gradients to overlap communication with backpropagation seamlessly."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Conclusion & Production Best Practices"
+    },
+    {
+      "type": "paragraph",
+      "text": "Designing efficient distributed training clusters is as much about systems engineering as mathematical modeling. Utilizing kernel profilers like PyTorch Profiler, monitoring GPU power draw and throttle states, and implementing automated checkpoint recovery ensures uninterrupted multi-day training runs."
+    }
+  ]
+}

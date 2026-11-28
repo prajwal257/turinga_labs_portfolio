@@ -1,21 +1,48 @@
-import React from 'react'
-import styles from "./HeroBlog.module.scss"
-import Link from 'next/link'
+import React from 'react';
+import styles from "./HeroBlog.module.scss";
+import Link from 'next/link';
 
-function HeroBlog({index, title, description, link, date, readTime}) {
+function HeroBlog({
+  slug,
+  title,
+  subtitle,
+  excerpt,
+  description,
+  tags = [],
+  duration,
+  readTime,
+  date,
+  coverImage,
+  index = 0
+}) {
+  const postUrl = slug ? `/blogs/${slug}` : `/blogs/${index}`;
+  const displayImage = coverImage || `/assets/logo-${(index % 3) + 1}.jpeg`;
+  const displaySummary = subtitle || excerpt || description || "";
+  const displayDuration = duration || readTime || "5 min read";
+
   return (
-    <Link href={`/blogs/${index}`} className={styles.HeroBlog}>
-        <div className="BlogThumbnail">
-            <img src={`assets/logo-${index+1}.jpeg`} alt={title} />
+    <Link href={postUrl} className={styles.HeroBlog}>
+      <div className={styles.BlogThumbnail}>
+        <img src={displayImage} alt={title} />
+      </div>
+      <div className={styles.BlogInner}>
+        {tags && tags.length > 0 && (
+          <div className={styles.TagList}>
+            {tags.slice(0, 2).map((tag, i) => (
+              <span key={i} className={styles.TagBadge}>{tag}</span>
+            ))}
+          </div>
+        )}
+        <h5>{title}</h5>
+        <h6>{displaySummary}</h6>
+        <div className={styles.BlogMeta}>
+          <span>{date}</span>
+          <span>•</span>
+          <span>{displayDuration}</span>
         </div>
-        <div className="BlogInner">
-            <h5>{title}</h5>
-            <h6>{description}</h6>
-            {/* <p>{link}</p> */}
-            <p>{date} | {readTime}</p>
-        </div>
+      </div>
     </Link>
-  )
+  );
 }
 
-export default HeroBlog
+export default HeroBlog;

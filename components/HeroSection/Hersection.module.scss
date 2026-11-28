@@ -1,6 +1,8 @@
 .HeroSection{
     height: 100vh;
     position: relative;
+    z-index: 1;
+    overflow: hidden;
     padding: 20px;
     display: grid;
     grid-template-columns: 20% 40% 40%;
@@ -14,19 +16,8 @@
         font-size: 7rem;
         line-height: 7.5rem;
         font-weight: 300;
-        // color: darkgray;
-        // span{
-        //     color: var(--foreground);
-        //     font-weight: 400;
-        // }
-        span:nth-child(1){
-            // color: red;
-        }
-        span:nth-child(2){
-            // position: relative;
-            // color: green;
-            // margin-top: -7.25rem;
-        }
+        color: var(--foreground);
+
         .blinker{
             animation: blinker 1s linear infinite;
         }
@@ -46,15 +37,11 @@
         grid-column: 1 / span 1;  
         font-size: 1.5rem;
         line-height: 2rem;
-        // font-weight: 500;
-        color: darkgrey;
-        // width: 25vw;
-        // color: var(--offforeground);
-        // margin-top: -2.5rem;
-        // width: 300px;
+        color: var(--muted-text);
+        transition: color 0.2s ease;
         span{
             font-weight: 500;
-            color: var(--offforeground);
+            color: var(--foreground);
         }
     }
     .CTAButton{
@@ -63,10 +50,9 @@
         right: 0px;
         grid-row: 3 / span 1;
         grid-column: 1 / span 3;
-        // height: 2rem;
-        // width: 100px;
         background-color: var(--offbackground);
         color: var(--foreground);
+        border: 1px solid var(--border-color);
         border-radius: 5px;
         padding: 0.5rem;
         display: grid;
@@ -80,7 +66,6 @@
             grid-row: 1 / span 2;
             height: 2.5rem;
             width: 2.5rem;
-            // border-radius: 5px;
             margin-right: 5px;
         }
         h4{
@@ -89,12 +74,13 @@
             font-size: 1rem;
             line-height: 1rem;
             margin: 0px;
+            color: var(--foreground);
         }
         .Linkedin{
             grid-column: 2 / span 3;
             grid-row: 2 / span 1;
             font-size: 0.75rem;
-            color: darkgrey;
+            color: var(--muted-text);
         }
     }
 }
@@ -133,7 +119,6 @@
         h1{
             grid-row: 3 / span 1;
             grid-column: 1 / span 3;
-            // margin-top: -10vh;
             font-size: 6rem;
             line-height: 6.5rem;
         }
@@ -159,7 +144,6 @@
         h1{
             grid-row: 3 / span 1;
             grid-column: 1 / span 3;
-            // margin-top: -10vh;
             font-size: 3.5rem;
             line-height: 4rem;
         }

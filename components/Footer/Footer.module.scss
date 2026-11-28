@@ -34,6 +34,11 @@
         font-size: 9rem;
         line-height: 8rem;
         color: var(--offbackground);
+        /* Edge-to-edge: break out of the centered .RootElement container */
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        position: relative;
+        left: 0;
     }
 }
 

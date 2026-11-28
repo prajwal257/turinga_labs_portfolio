@@ -1,0 +1,339 @@
+.TopBackLink {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--foreground);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+    }
+}
+
+.ArticleContainer {
+    min-height: 100vh;
+    background-color: var(--background);
+    padding: 120px 24px 80px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+
+    .NotFoundContainer {
+        text-align: center;
+        padding: 80px 20px;
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--foreground);
+        }
+
+        p {
+            color: var(--offforeground);
+            margin-bottom: 2rem;
+        }
+
+        a {
+            color: #3b82f6;
+            text-decoration: underline;
+        }
+    }
+
+    .ArticleWrapper {
+        .ArticleHeader {
+            margin-bottom: 2.5rem;
+
+            .TagList {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin-bottom: 1.25rem;
+
+                .TagBadge {
+                    font-size: 0.75rem;
+                    padding: 4px 12px;
+                    border-radius: 14px;
+                    background-color: var(--tag-bg);
+                    border: 1px solid var(--tag-border);
+                    color: var(--tag-color);
+                    font-weight: 500;
+                }
+            }
+
+            h1 {
+                font-size: 2.75rem;
+                font-weight: 700;
+                line-height: 1.2;
+                letter-spacing: -0.02em;
+                margin: 0 0 1rem 0;
+                color: var(--foreground);
+            }
+
+            .Subtitle {
+                font-size: 1.35rem;
+                line-height: 1.5;
+                color: var(--offforeground);
+                margin: 0 0 1.5rem 0;
+            }
+
+            .MetaBar {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+                font-size: 0.9rem;
+                color: var(--muted-text);
+                padding-top: 1rem;
+                border-top: 1px solid var(--border-color);
+
+                .Author {
+                    font-weight: 500;
+                    color: var(--foreground);
+                }
+            }
+        }
+
+        .CoverImageContainer {
+            margin-bottom: 3rem;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: var(--offbackground);
+            border: 1px solid var(--border-color);
+
+            img {
+                width: 100%;
+                max-height: 440px;
+                object-fit: cover;
+                display: block;
+            }
+        }
+
+        .ArticleBody {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--foreground);
+
+            .Paragraph {
+                margin: 0 0 1.6rem 0;
+                color: var(--foreground);
+                opacity: 0.92;
+            }
+
+            .Heading2 {
+                font-size: 1.85rem;
+                font-weight: 600;
+                line-height: 1.3;
+                margin: 2.75rem 0 1.25rem 0;
+                color: var(--foreground);
+                border-bottom: 1px solid var(--border-color);
+                padding-bottom: 0.5rem;
+            }
+
+            .Heading3 {
+                font-size: 1.4rem;
+                font-weight: 600;
+                line-height: 1.35;
+                margin: 2.25rem 0 1rem 0;
+                color: var(--foreground);
+            }
+
+            .Heading4 {
+                font-size: 1.2rem;
+                font-weight: 600;
+                margin: 1.75rem 0 0.75rem 0;
+                color: var(--foreground);
+            }
+
+            .CodeContainer {
+                position: relative;
+                margin: 2rem 0;
+                background-color: var(--code-bg);
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                padding: 1.25rem 1.5rem;
+                overflow-x: auto;
+
+                .LanguageBadge {
+                    position: absolute;
+                    top: 10px;
+                    right: 14px;
+                    font-size: 0.7rem;
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                    color: rgba(255, 255, 255, 0.45);
+                    font-family: monospace;
+                }
+
+                pre {
+                    margin: 0;
+                    padding-top: 6px;
+                    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                    font-size: 0.92rem;
+                    line-height: 1.55;
+                    color: var(--code-fg);
+                }
+            }
+
+            .Callout {
+                margin: 2rem 0;
+                padding: 1.25rem 1.5rem;
+                border-radius: 8px;
+                border-left: 4px solid #D35400;
+                background-color: rgba(211, 84, 0, 0.08);
+
+                h5 {
+                    font-size: 1rem;
+                    font-weight: 600;
+                    margin: 0 0 0.5rem 0;
+                    color: #D35400;
+                }
+
+                p {
+                    margin: 0;
+                    font-size: 1rem;
+                    line-height: 1.6;
+                    color: var(--foreground);
+                }
+
+                &.tip {
+                    border-left-color: #2563eb;
+                    background-color: rgba(37, 99, 235, 0.08);
+                    h5 { color: #2563eb; }
+                }
+
+                &.warning {
+                    border-left-color: #d97706;
+                    background-color: rgba(217, 119, 6, 0.08);
+                    h5 { color: #d97706; }
+                }
+            }
+
+            .Quote {
+                margin: 2rem 0;
+                padding: 1rem 1.5rem;
+                border-left: 3px solid var(--border-color);
+                font-style: italic;
+                color: var(--offforeground);
+
+                p {
+                    margin: 0 0 0.5rem 0;
+                    font-size: 1.15rem;
+                    color: var(--foreground);
+                }
+
+                cite {
+                    font-size: 0.85rem;
+                    font-style: normal;
+                    color: var(--muted-text);
+                }
+            }
+
+            .UnorderedList, .OrderedList {
+                margin: 1.25rem 0 1.75rem 1.5rem;
+                padding: 0;
+
+                li {
+                    margin-bottom: 0.75rem;
+                    line-height: 1.65;
+                    color: var(--foreground);
+                }
+            }
+
+            .ImageFigure {
+                margin: 2.5rem 0;
+
+                img {
+                    width: 100%;
+                    border-radius: 8px;
+                    border: 1px solid var(--border-color);
+                }
+
+                figcaption {
+                    font-size: 0.85rem;
+                    color: var(--muted-text);
+                    text-align: center;
+                    margin-top: 8px;
+                }
+            }
+        }
+
+        .PostFooter {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .BackLink {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--offforeground);
+                text-decoration: none;
+                font-size: 0.95rem;
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: #D35400;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .ArticleContainer {
+        padding: 100px 16px 60px 16px;
+
+        .ArticleWrapper {
+            .ArticleHeader h1 {
+                font-size: 2rem;
+            }
+
+            .ArticleHeader .Subtitle {
+                font-size: 1.15rem;
+            }
+
+            .ArticleBody {
+                font-size: 1.05rem;
+            }
+        }
+    }
+}
+
+.TableWrapper {
+    margin: 2rem 0;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    .Table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        line-height: 1.5;
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--foreground);
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: var(--tag-bg);
+            color: var(--tag-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) td { background-color: rgba(255,255,255,0.02); }
+    }
+}

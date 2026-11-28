@@ -1,26 +1,20 @@
-"use client"
+import ContactClient from "./ContactClient";
 
-import {ReactLenis} from "@studio-freight/react-lenis"
-import Navbar from "../../../components/Navbar/Navbar";
-import Background from "../../../components/Background/Background";
-import Footer from "../../../components/Footer/Footer";
-import HeroContact from "../../../components/HeroContact/HeroContact";
-import PreLoader3 from "../../../components/PreLoader3/PreLoader3";
-import AboutHeroSection from "../../../components/AboutHeroSection/AboutHeroSection";
+export const metadata = {
+  title: "Contact",
+  description:
+    "Get in touch with Prajwal Dwivedi — AI Engineer specializing in Agentic AI, Generative AI, and Distributed Systems. Available for collaborations, consulting, and engineering discussions.",
+  alternates: {
+    canonical: "https://prajwal257.github.io/turinga_labs_portfolio/contact",
+  },
+  openGraph: {
+    title: "Contact | Prajwal Dwivedi",
+    description:
+      "Get in touch with Prajwal Dwivedi — AI Engineer specializing in Agentic AI, Generative AI, and Distributed Systems.",
+    url: "https://prajwal257.github.io/turinga_labs_portfolio/contact",
+  },
+};
 
-export default function Contact() {
-    return (
-    <ReactLenis root>
-      <div className="font-[family-name:var(--font-geist-sans)] RootElement">
-        {/* <PreLoader></PreLoader> */}
-        {/* <PreLoader2></PreLoader2> */}
-        {/* <PreLoader3></PreLoader3> */}
-        {/* <Background></Background> */}
-        <Navbar></Navbar>
-        <AboutHeroSection></AboutHeroSection>
-        <HeroContact></HeroContact>
-        <Footer></Footer>z
-      </div>
-    </ReactLenis>
-    )
+export default function ContactPage() {
+  return <ContactClient />;
 }

@@ -1,26 +1,28 @@
 .HeroProject{
-  padding: 10px;
+  padding: 14px;
   animation: textReveal;
   animation-timeline: view();
   animation-range: normal 50%;
   transform: translateY(150px);
   animation-fill-mode: forwards;
-  border-radius: 5px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+
   .ProjectThumbnailContainer{
     position: relative;
-    // background-color: var(--foreground);
     overflow: hidden;
-    border-radius: 5px;
-    height: 40vh;
-    // width: 6vw;
+    border-radius: 6px;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background-color: var(--offbackground);
     img{
       position: absolute;
-      // height: 100%;
-      // width: 100%;
+      inset: 0;
+      width: 100%;
       height: 100%;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+      object-fit: cover;
     }
   }
   .HeroProjectContent{
@@ -30,9 +32,10 @@
     transform: translateY(150px);
     animation-fill-mode: forwards;
     h3{
-      padding: 20px 0px 10px 0px;
+      padding: 16px 0px 8px 0px;
       font-size: 1.25rem;
       font-weight: 600;
+      color: var(--foreground);
     }
     .line2{
       padding: 0px 0px 10px 0px;
@@ -50,12 +53,13 @@
       }
       h5{
         font-size: 1rem;
-        font-weight: 300;
+        font-weight: 400;
+        color: var(--offforeground);
       }
       h6, .ProjectReadMore{
         min-width: 4rem;
         font-size: 1rem;
-        color: darkgrey;
+        color: var(--muted-text);
       }
     }
     @keyframes textReveal {
@@ -72,22 +76,21 @@
       padding: 5px 20px 10px 0px;
       p{
         margin-bottom: 20px;
+        color: var(--offforeground);
       }
     }
   }
 }
-.HeroProject:hover{ 
-  background-color: var(--offbackground);
-}
 
-// .Experience:nth-child(1){
-//   grid-column: 1 / span 2;
-// }
+.HeroProject:hover{ 
+  background-color: var(--card-hover-bg);
+  border-color: rgba(128, 128, 128, 0.35);
+}
 
 @media(max-width: 1025px){
   .HeroProject{
     .ProjectThumbnailContainer{
-      background-color: transparent;
+      background-color: var(--offbackground);
     }
     .HeroProjectContent{
       h3{
@@ -114,8 +117,7 @@
 @media(max-width: 650px){
   .HeroProject{
     .ProjectThumbnailContainer{
-      background-color: transparent;
-      height: 15rem;
+      background-color: var(--offbackground);
     }
     .HeroProjectContent{
       h3{

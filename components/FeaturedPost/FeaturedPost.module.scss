@@ -1,0 +1,97 @@
+.FeaturedPost {
+    padding: 0;
+
+    .FeaturedCard {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        overflow: hidden;
+        text-decoration: none;
+        background: var(--card-bg, rgba(255,255,255,0.03));
+        transition: transform 0.25s ease, border-color 0.25s ease;
+
+        &:hover {
+            transform: translateY(-4px);
+            border-color: #D35400;
+        }
+
+        .FeaturedImage {
+            overflow: hidden;
+            min-height: 260px;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+        }
+
+        .FeaturedBody {
+            padding: 2rem 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            .FeaturedTag {
+                font-size: 0.72rem;
+                font-weight: 600;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #D35400;
+                margin-bottom: 0.75rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+                font-weight: 600;
+                color: var(--foreground);
+                margin: 0 0 0.75rem 0;
+                line-height: 1.3;
+            }
+
+            .FeaturedSubtitle {
+                color: var(--offforeground);
+                opacity: 0.8;
+                margin: 0 0 1rem 0;
+                line-height: 1.5;
+            }
+
+            .FeaturedMeta {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                font-size: 0.85rem;
+                color: var(--offforeground);
+                margin-bottom: 1.25rem;
+            }
+
+            .ReadMore {
+                font-size: 0.95rem;
+                font-weight: 500;
+                color: #3b82f6;
+
+                span {
+                    display: inline-block;
+                    transition: transform 0.2s ease;
+                }
+
+                &:hover span {
+                    transform: translateX(4px);
+                }
+            }
+        }
+    }
+
+    @media (max-width: 900px) {
+        .FeaturedCard {
+            grid-template-columns: 1fr;
+
+            .FeaturedImage {
+                min-height: 180px;
+            }
+        }
+    }
+}

@@ -1,6 +1,7 @@
 import React from 'react'
 import styles from './Hersection.module.scss';
 import Link from 'next/link';
+import HeroWorkstation from '../HeroWorkstation/HeroWorkstation';
 
 function HeroSection() {
   return (
@@ -19,6 +20,7 @@ function HeroSection() {
           <h4>Prajwal Dwivedi</h4>
           <Link href="linkedin.com" className={styles.Linkedin}>Linkedin</Link>
         </button> */}
+      <HeroWorkstation />
     </div>
   )
 }
