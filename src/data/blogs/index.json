@@ -1,5 +1,23 @@
 [
   {
+    "slug": "loopcd-pi-lora-rtx4050-6gb",
+    "title": "Cutting Tokens by up to 63% (and Breaking Reasoning Ceilings) on a 6 GB RTX 4050",
+    "subtitle": "Stacking LoopCD-Hidden + `pi` LoRA on Inkling 2 Mini",
+    "excerpt": "Two zero-VRAM-overhead upgrades \u2014 LoopCD-Hidden (a training-free decoding technique) and an offline-merged `pi` LoRA (a small fine-tuned add-on) \u2014 cut completion tokens by 26\u201363% and hit 6/6 on an execution-graded hard suite, all on a 6 GB laptop GPU.",
+    "date": "Nov 30, 2026",
+    "duration": "14 min read",
+    "tags": [
+      "Local LLMs",
+      "LoopCD",
+      "LoRA",
+      "RTX 4050",
+      "PolyStrata",
+      "Coding Agents"
+    ],
+    "coverImage": "/assets/inkling-2-mini-rtx4050-6gb.png",
+    "featured": true
+  },
+  {
     "slug": "inkling-2-mini-rtx4050-6gb",
     "title": "Inkling-2-Mini on RTX 4050 6GB 16GB RAM",
     "subtitle": "Running Inkling 2 Mini at 34+ tok/s (and up to 100K Context) on a 6 GB RTX 4050 Laptop",
