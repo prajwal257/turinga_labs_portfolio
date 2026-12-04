@@ -146,6 +146,18 @@
                 color: var(--foreground);
             }
 
+            .InlineLink {
+                color: #3b82f6;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+                word-break: break-word;
+                transition: opacity 0.2s ease;
+
+                &:hover {
+                    opacity: 0.8;
+                }
+            }
+
             .CodeContainer {
                 position: relative;
                 margin: 2rem 0;

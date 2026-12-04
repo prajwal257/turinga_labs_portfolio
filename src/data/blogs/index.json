@@ -1,5 +1,24 @@
 [
   {
+    "slug": "basinkv-polystrata-128k",
+    "title": "BasinKV \u00d7 PolyStrata: Flat 24 tok/s Decode up to 128K Context on a 6 GB RTX 4050",
+    "subtitle": "Porting sparse GPU hot-slab KV offload (SphereIndex + WHT-INT4) from BasinKV into strata-poly to double context to 128K and boost decode throughput by +109.5% on 6 GB VRAM.",
+    "excerpt": "A deep engineering breakdown of integrating BasinKV (built on OasisKV) into PolyStrata's Inkling 2 C++/CUDA engine: zero attention kernel rewrites, three real CUDA-graph/prefill gotchas, 1K\u2013128K benchmarks, passkey verification, and exact reproducible commands.",
+    "date": "Dec 4, 2026",
+    "duration": "16 min read",
+    "tags": [
+      "Local LLMs",
+      "MoE",
+      "RTX 4050",
+      "PolyStrata",
+      "BasinKV",
+      "CUDA",
+      "Long Context"
+    ],
+    "coverImage": "/assets/basinkv-polystrata-128k.png",
+    "featured": true
+  },
+  {
     "slug": "loopcd-pi-lora-rtx4050-6gb",
     "title": "Cutting Tokens by up to 63% (and Breaking Reasoning Ceilings) on a 6 GB RTX 4050",
     "subtitle": "Stacking LoopCD-Hidden + `pi` LoRA on Inkling 2 Mini",

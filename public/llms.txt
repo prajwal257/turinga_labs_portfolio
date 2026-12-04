@@ -12,6 +12,8 @@
 
 ## Technical Guides & Articles
 
+- [BasinKV × PolyStrata: Flat 24 tok/s Decode up to 128K Context on a 6 GB RTX 4050](https://turingalab.in/blogs/basinkv-polystrata-128k.md) ([HTML](https://turingalab.in/blogs/basinkv-polystrata-128k/)): Porting sparse GPU hot-slab KV offload (SphereIndex + WHT-INT4) from BasinKV into strata-poly to double context to 128K and boost decode throughput by +109.5% on 6 GB VRAM.
+- [Cutting Tokens by up to 63% (and Breaking Reasoning Ceilings) on a 6 GB RTX 4050](https://turingalab.in/blogs/loopcd-pi-lora-rtx4050-6gb.md) ([HTML](https://turingalab.in/blogs/loopcd-pi-lora-rtx4050-6gb/)): Stacking LoopCD-Hidden + `pi` LoRA on Inkling 2 Mini
 - [Inkling-2-Mini on RTX 4050 6GB 16GB RAM](https://turingalab.in/blogs/inkling-2-mini-rtx4050-6gb.md) ([HTML](https://turingalab.in/blogs/inkling-2-mini-rtx4050-6gb/)): Running Inkling 2 Mini at 34+ tok/s (and up to 100K Context) on a 6 GB RTX 4050 Laptop
 - [Scaling Deep Learning Workloads with Distributed Training](https://turingalab.in/blogs/scaling-deep-learning-workloads.md) ([HTML](https://turingalab.in/blogs/scaling-deep-learning-workloads/)): Strategies for maximizing GPU utilization and managing gradient synchronization across multi-node clusters.
 - [Interview Intelligence: Building an AI Audio Analyst Pipeline](https://turingalab.in/blogs/interview-intelligence-ai-audio-analyst.md) ([HTML](https://turingalab.in/blogs/interview-intelligence-ai-audio-analyst/)): How we combined Whisper, Groq LLaMA 3.1, and FastAPI for real-time candidate speech analysis.

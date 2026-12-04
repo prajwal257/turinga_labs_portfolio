@@ -11,6 +11,57 @@ export async function generateStaticParams() {
   return getAllBlogSlugs();
 }
 
+function renderInlineLinks(text) {
+  if (typeof text !== "string" || (!text.includes("http") && !text.includes("]("))) {
+    return text;
+  }
+  const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)<>]+)/g;
+  const parts = [];
+  let lastIndex = 0;
+  let match;
+  let key = 0;
+
+  while ((match = tokenRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    if (match[1] && match[2]) {
+      parts.push(
+        <a
+          key={`link-${key++}`}
+          href={match[2]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.InlineLink}
+        >
+          {match[1]}
+        </a>
+      );
+    } else if (match[3]) {
+      const url = match[3].replace(/[.,;:!?]+$/, "");
+      const trailing = match[3].slice(url.length);
+      parts.push(
+        <a
+          key={`link-${key++}`}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.InlineLink}
+        >
+          {url}
+        </a>
+      );
+      if (trailing) parts.push(trailing);
+    }
+    lastIndex = tokenRegex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts.length > 0 ? parts : text;
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const blog = getBlogBySlug(slug);
@@ -268,7 +319,7 @@ export default async function BlogPostPage({ params }) {
                 case "paragraph": {
                   return (
                     <p key={index} className={styles.Paragraph}>
-                      {section.text}
+                      {renderInlineLinks(section.text)}
                     </p>
                   );
                 }
@@ -296,7 +347,7 @@ export default async function BlogPostPage({ params }) {
                       className={`${styles.Callout} ${styles[variant] || ""}`}
                     >
                       {section.title && <h5>{section.title}</h5>}
-                      <p>{section.text}</p>
+                      <p>{renderInlineLinks(section.text)}</p>
                     </aside>
                   );
                 }
@@ -316,7 +367,7 @@ export default async function BlogPostPage({ params }) {
                     return (
                       <ol key={index} className={styles.OrderedList}>
                         {items.map((item, i) => (
-                          <li key={i}>{item}</li>
+                          <li key={i}>{renderInlineLinks(item)}</li>
                         ))}
                       </ol>
                     );
@@ -324,7 +375,7 @@ export default async function BlogPostPage({ params }) {
                   return (
                     <ul key={index} className={styles.UnorderedList}>
                       {items.map((item, i) => (
-                        <li key={i}>{item}</li>
+                        <li key={i}>{renderInlineLinks(item)}</li>
                       ))}
                     </ul>
                   );
@@ -349,7 +400,7 @@ export default async function BlogPostPage({ params }) {
                           {rows.map((row, i) => (
                             <tr key={i}>
                               {(Array.isArray(row) ? row : []).map((cell, j) => (
-                                <td key={j}>{cell}</td>
+                                <td key={j}>{renderInlineLinks(cell)}</td>
                               ))}
                             </tr>
                           ))}

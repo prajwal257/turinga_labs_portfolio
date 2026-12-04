@@ -3,11 +3,10 @@
 > Stacking LoopCD-Hidden + `pi` LoRA on Inkling 2 Mini
 
 - **URL:** https://turingalab.in/blogs/loopcd-pi-lora-rtx4050-6gb/
-- **Author:** Prajwal Dwivedi
+- **Author:** Prajwal
 - **Published:** 2026-11-30
 - **Read Time:** 14 min read
 - **Tags:** Local LLMs, LoopCD, LoRA, RTX 4050, PolyStrata, Coding Agents
-
 
 ## Why This Follow-Up Exists
 
@@ -91,7 +90,7 @@ Suite 1 tested 6 tasks designed to stress tool calling, concise coding/math accu
 | `loop_trap_constraints` | 1,995 tok (33.6 tok/s) | 1,443 tok (34.9 tok/s) | 1,424 tok (33.5 tok/s) | **1,490 tok** (36.3 tok/s) |
 | `loop_trap_regex` | 6,258 tok (35.3 tok/s) | 6,299 tok (35.7 tok/s) | 3,039 tok (33.6 tok/s) | **1,297 tok** (35.8 tok/s) |
 | **Suite Total** | **8,804 tok** | **8,344 tok (-5.2%)** | **4,934 tok (-44.0%)** | **3,255 tok (-63.0%)** |
-| **Pass / Runaways** | 6/6 | 0 runaways | 6/6 | 0 runaways | 6/6 | 0 runaways | 6/6 | 0 runaways |
+| **Pass / Runaways** | 6/6 \| 0 runaways | 6/6 \| 0 runaways | 6/6 \| 0 runaways | 6/6 \| 0 runaways |
 | **Avg Speed** | 27.37 tok/s | 27.98 tok/s | 25.23 tok/s | **28.90 tok/s** |
 
 ### The Catch We Caught Manually
@@ -231,4 +230,5 @@ The `pi` harness config (`~/.pi/agent/models.json`) stays identical — same `ba
 
 The right production posture is **Verify-by-Execution**: force the agent to offload edge-case verification from its weights to Python/bash, gate merges behind `pytest`/`ruff`/`mypy`, and keep `--tail-skip 0` for critical PRs.
 
-> **GitHub:** https://github.com/prajwal257/PolyStrata/tree/rtx4050-6gb-presets
+> **GitHub**
+> https://github.com/prajwal257/PolyStrata/tree/rtx4050-6gb-presets
