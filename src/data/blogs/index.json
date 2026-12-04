@@ -1,9 +1,28 @@
 [
   {
+    "slug": "qwen4-35b-a3b-rtx4050-6gb",
+    "title": "From 3.4 to 42.3 tok/s: Implementing & Optimizing Qwen4-35B-A3B at 128K Context on a 6 GB RTX 4050 Laptop",
+    "subtitle": "Full native Qwen4-35B-A3B (qwen4exp) support — Hyper-Connections, 30 GDN + 10 QSA hybrid attention, PLE n-gram table, and in-file MTP drafting — built from scratch in PolyStrata, pushed from 3.44 to 42.30 tok/s on a 6 GB VRAM laptop and beating a V100 workstation.",
+    "excerpt": "A complete technical breakdown: the 912-tensor architecture dissection, zero-RAM-blowup PLEStore, CUDA-graph unlocking, the 10 tok/s wall diagnosis (37,084 major SSD page faults), GPU cache-bias + doorbell routing, and every benchmark — up to 42.30 tok/s at 64K and 21.59 tok/s sustained on a 20.5K-token C++ task at 128K context.",
+    "date": "Dec 5, 2026",
+    "duration": "18 min read",
+    "tags": [
+      "Local LLMs",
+      "MoE",
+      "RTX 4050",
+      "PolyStrata",
+      "CUDA",
+      "Speculative Decoding",
+      "Long Context"
+    ],
+    "coverImage": "/assets/blog_qwen4_35b_rtx4050_thumbnail.png",
+    "featured": true
+  },
+  {
     "slug": "basinkv-polystrata-128k",
-    "title": "BasinKV \u00d7 PolyStrata: Flat 24 tok/s Decode up to 128K Context on a 6 GB RTX 4050",
+    "title": "BasinKV × PolyStrata: Flat 24 tok/s Decode up to 128K Context on a 6 GB RTX 4050",
     "subtitle": "Porting sparse GPU hot-slab KV offload (SphereIndex + WHT-INT4) from BasinKV into strata-poly to double context to 128K and boost decode throughput by +109.5% on 6 GB VRAM.",
-    "excerpt": "A deep engineering breakdown of integrating BasinKV (built on OasisKV) into PolyStrata's Inkling 2 C++/CUDA engine: zero attention kernel rewrites, three real CUDA-graph/prefill gotchas, 1K\u2013128K benchmarks, passkey verification, and exact reproducible commands.",
+    "excerpt": "A deep engineering breakdown of integrating BasinKV (built on OasisKV) into PolyStrata's Inkling 2 C++/CUDA engine: zero attention kernel rewrites, three real CUDA-graph/prefill gotchas, 1K–128K benchmarks, passkey verification, and exact reproducible commands.",
     "date": "Dec 4, 2026",
     "duration": "16 min read",
     "tags": [
@@ -22,7 +41,7 @@
     "slug": "loopcd-pi-lora-rtx4050-6gb",
     "title": "Cutting Tokens by up to 63% (and Breaking Reasoning Ceilings) on a 6 GB RTX 4050",
     "subtitle": "Stacking LoopCD-Hidden + `pi` LoRA on Inkling 2 Mini",
-    "excerpt": "Two zero-VRAM-overhead upgrades \u2014 LoopCD-Hidden (a training-free decoding technique) and an offline-merged `pi` LoRA (a small fine-tuned add-on) \u2014 cut completion tokens by 26\u201363% and hit 6/6 on an execution-graded hard suite, all on a 6 GB laptop GPU.",
+    "excerpt": "Two zero-VRAM-overhead upgrades — LoopCD-Hidden (a training-free decoding technique) and an offline-merged `pi` LoRA (a small fine-tuned add-on) — cut completion tokens by 26–63% and hit 6/6 on an execution-graded hard suite, all on a 6 GB laptop GPU.",
     "date": "Nov 30, 2026",
     "duration": "14 min read",
     "tags": [
